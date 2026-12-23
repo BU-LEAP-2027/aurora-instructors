@@ -1,8 +1,19 @@
 import csv
 
-from rules import LIMIT, find_alarms
+from rules import LIMIT, find_alarms, needs_sealing
 
 ENGINEER = "Moth"
+
+
+def build_table(readings):
+    table = "<table>"
+    for row in readings:
+        if needs_sealing(float(row["co2_ppm"])):
+            table = table + '<tr class="alarm">'
+        else:
+            table = table + "<tr>"
+        table = table + f"<td>{row["time"]}</td><td>{row["module"]}</td><td>{row["co2_ppm"]}</td></tr>"
+    return table + "</table>"
 
 
 def build_page():
@@ -20,4 +31,5 @@ def build_page():
 <p>Engineer on duty: {ENGINEER}</p>
 <p>Crew on board: 7, including the station cat</p>
 <p class="alarm">Readings at or above {LIMIT} ppm: {len(alarms)}</p>
+{build_table(readings)}
 """

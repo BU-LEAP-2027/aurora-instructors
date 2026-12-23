@@ -1,4 +1,4 @@
-from rules import needs_sealing
+from rules import find_alarms, needs_sealing
 
 
 def test_normal_air_is_fine():
@@ -15,3 +15,12 @@ def test_exactly_4000_seals():
 
 def test_terrible_air_seals():
     assert needs_sealing(5200) == True
+
+
+def test_two_bad_modules_give_two_alarms():
+    readings = [
+        {"module": "Gym", "co2_ppm": "4500"},
+        {"module": "Kitchen", "co2_ppm": "800"},
+        {"module": "Greenhouse", "co2_ppm": "5000"},
+    ]
+    assert find_alarms(readings) == ["Gym", "Greenhouse"]

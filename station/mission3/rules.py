@@ -11,3 +11,13 @@ def find_alarms(readings):
         if needs_sealing(float(row["co2_ppm"])):
             alarms.append(row["module"])
     return alarms
+
+
+def worst_by_module(readings):
+    worst = {}
+    for row in readings:
+        module = row["module"]
+        ppm = float(row["co2_ppm"])
+        if module not in worst or ppm > worst[module]:
+            worst[module] = ppm
+    return worst

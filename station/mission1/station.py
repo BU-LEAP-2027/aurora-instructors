@@ -7,9 +7,13 @@ alarms = []
 
 with open("readings.csv") as file:
     for row in csv.DictReader(file):
-        print(row)
-        if float(row["co2_ppm"]) >= LIMIT:
+        ppm = float(row["co2_ppm"])
+        bar = "#" * int(ppm / 200)
+        if ppm >= LIMIT:
             alarms.append(row["module"])
+            print(row["time"], bar, row["module"], "SEAL")
+        else:
+            print(row["time"], bar, row["module"])
 
 print("Alarms:", alarms)
 

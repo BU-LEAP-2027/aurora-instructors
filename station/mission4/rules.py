@@ -10,4 +10,4 @@ def find_alarms(readings):
     for row in readings:
         if needs_sealing(float(row["co2_ppm"])):
             alarms.append(row["module"])
-        return alarms
+    return alarms
