@@ -1,0 +1,9 @@
+AURORA STATION CREW
+
+CREW-01 | Commander   | Mira
+CREW-02 | Pilot       | Jonas
+CREW-03 | Doctor      | Amara
+CREW-04 | Engineer    | Tomas
+CREW-05 | Gardener    | Yuki
+CREW-06 | Cook        | Leila
+CREW-07 | Other (cat) | PENDING

@@ -1,0 +1,16 @@
+time,module,co2_ppm
+08:00,Kitchen,720
+08:00,Gym,860
+08:00,Greenhouse,900
+08:30,Kitchen,760
+08:30,Gym,900
+08:30,Greenhouse,1800
+09:00,Kitchen,700
+09:00,Gym,940
+09:00,Greenhouse,3100
+09:30,Kitchen,810
+09:30,Gym,880
+09:30,Greenhouse,4000
+10:00,Kitchen,750
+10:00,Gym,910
+10:00,Greenhouse,5200

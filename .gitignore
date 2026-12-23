@@ -1,0 +1,17 @@
+# Files the programs create when you run them
+status.json
+page.html
+dogs.html
+best_dog_name.txt
+
+# Python's own cache files
+__pycache__/
+.pytest_cache/
+
+# Personal editor settings (different on every computer). The shared warning settings stay in.
+.idea/*
+!.idea/inspectionProfiles/
+.vscode/
+
+# Operating-system clutter
+.DS_Store

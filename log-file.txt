@@ -1,0 +1,42 @@
+AURORA STATION LOG  |  station time  |  2027-01-04
+
+06:00:00 | INFO  | night-shift   | Shift handover complete. Modules: 3/3 nominal.
+06:00:02 | DATA  | life-support  | O2 20.9%  |  water tank 1,840 L  |  power 98%
+06:15:40 | INFO  | kitchen       | Coffee machine: ON. Cups today: 1.
+06:41:07 | WARN  | greenhouse    | Motion detected inside crate GH-0101 (label: BASIL SEEDS).
+06:41:07 | INFO  | cargo         | GH-0101 delivered 2027-01-01. Cargo scan: SKIPPED. Reason: REQ-0398.
+06:41:08 | INFO  | cargo         | REQ-0398 by Budget Office: "Cancel cargo scans. Nothing has ever been in a
+         |       |               | crate that was not on the label." Saving: $4.10. Status: SERVED.
+06:43:12 | WARN  | greenhouse    | Sound detected inside crate GH-0101. Classification: purring (confidence 0.97).
+06:52:55 | INFO  | crew-registry | Crew member added: CREW-07. Species: OTHER. Name: PENDING.
+07:00:00 | DATA  | gym           | Door opened 0 times since 2026-12-01.
+07:10:21 | INFO  | monitor       | station.py deployed by Dzokha. Commit message: "works on my machine". Tests run: 0.
+07:10:22 | ERROR | monitor       | station.py crashed: NameError: name 'alarm' is not defined.
+07:10:40 | INFO  | incidents     | INC-0077 opened by Dzokha. Comment: "Probably the sensor."
+07:30:00 | DATA  | life-support  | O2 20.9%  |  water tank 1,826 L  |  power 97%
+07:44:09 | INFO  | greenhouse    | Weight sensor, bed 3 (basil): +4.2 kg. Camera: CREW-07 on bed 3.
+08:00:00 | DATA  | co2-sensor    | Kitchen 720 ppm  |  Gym 860 ppm  |  Greenhouse  900 ppm
+08:04:12 | REQ   | greenhouse    | REQ-0412 by Budget Office: "Switch off the Greenhouse fan. Plants do not
+         |       |               | need wind." Saving: $11.40.
+08:05:00 | INFO  | greenhouse    | REQ-0412 served. Fan: OFF.
+08:17:33 | WARN  | kitchen       | Smoke detector: TRIGGERED. Source: toaster.
+08:18:02 | INFO  | kitchen       | Smoke detector: cleared.
+08:30:00 | DATA  | co2-sensor    | Kitchen 760 ppm  |  Gym 900 ppm  |  Greenhouse 1800 ppm
+08:30:01 | WARN  | greenhouse    | ALERT-2231: CO2 rising at 1,800 ppm/h (threshold 300 ppm/h).
+08:30:44 | INFO  | alerts        | ALERT-2231 acknowledged by Budget Office. Status: DEFERRED. Comment: "Later."
+09:00:00 | DATA  | co2-sensor    | Kitchen 700 ppm  |  Gym 940 ppm  |  Greenhouse 3100 ppm
+09:00:00 | DATA  | life-support  | O2 20.8%  |  water tank 1,805 L  |  power 97%
+09:00:00 | INFO  | kitchen       | Coffee machine: cups today: 14.
+09:12:48 | INFO  | server-room   | Door opened. Badge: none. Camera: CREW-07.
+09:12:51 | INFO  | main-computer | Keyboard input with no user logged in: 23 keys.
+09:12:53 | INFO  | main-computer | rules.py saved. Author: unknown. Tests run: 0.
+09:30:00 | DATA  | co2-sensor    | Kitchen 810 ppm  |  Gym 880 ppm  |  Greenhouse 4000 ppm
+09:30:00 | WARN  | monitor       | station.py not running since 07:10:22. Alarms raised today: 0.
+09:41:16 | REQ   | command       | REQ-0413 by Station Command: "Hire engineers to fix the monitor.
+         |       |               | Real ones this time."
+09:41:59 | INFO  | budget-office | REQ-0413 approved. Comment: "If they are cheap."
+10:00:00 | DATA  | co2-sensor    | Kitchen 750 ppm  |  Gym 910 ppm  |  Greenhouse 5200 ppm
+10:00:00 | DATA  | gym           | Door opened 0 times since 2026-12-01.
+10:01:03 | REQ   | budget-office | REQ-0414 by Budget Office: "Estimate the cost of switching the Greenhouse
+         |       |               | fan back on, before anyone touches anything." Status: PENDING.
+10:05:00 | INFO  | hr            | Contract signed: Secret Engineering Society. Engineers onboarded: 31.

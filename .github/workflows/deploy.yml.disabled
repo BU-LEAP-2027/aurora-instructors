@@ -1,0 +1,40 @@
+# Mission 6: rename this file to deploy.yml to switch it on.
+# From then on, every push tests your page and then puts it online.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # lets GitHub prove to AWS which repo it is, so no password is stored
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FUNCTION_NAME: ${{ github.event.repository.name }}
+    defaults:
+      run:
+        working-directory: station/mission6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - run: pip install -r ../../requirements.txt
+      - run: pytest # red here = everything below is skipped
+      - run: zip lambda.zip lambda_function.py page.py rules.py readings.csv style.css
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Send it to AWS
+        run: |
+          aws lambda update-function-code --function-name "$FUNCTION_NAME" --zip-file fileb://lambda.zip
+          aws lambda wait function-updated --function-name "$FUNCTION_NAME"
+      - name: Show my address
+        run: |
+          url=$(aws lambda get-function-url-config --function-name "$FUNCTION_NAME" --query FunctionUrl --output text)
+          echo "### Your page: $url" >> "$GITHUB_STEP_SUMMARY"
