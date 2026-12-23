@@ -2,7 +2,7 @@ LIMIT = 4000    # station rule: seal a module at or above this
 
 
 def needs_sealing(ppm):
-    return ppm > LIMIT
+    return ppm >= LIMIT
 
 
 def find_alarms(readings):

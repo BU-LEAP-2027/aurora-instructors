@@ -2,7 +2,7 @@ import csv
 
 from rules import LIMIT, find_alarms
 
-ENGINEER = "CALL SIGN HERE"
+ENGINEER = "Moth"
 
 
 def build_page():
@@ -11,7 +11,7 @@ def build_page():
     with open("style.css", encoding="utf-8") as file:
         style = file.read()
 
-    alarms = []    # step 3: ask find_alarms instead
+    alarms = find_alarms(readings)
 
     return f"""<!DOCTYPE html>
 <meta charset="utf-8">

@@ -2,10 +2,12 @@ LIMIT = 4000    # station rule: seal a module at or above this
 
 
 def needs_sealing(ppm):
-    return False    # step 1: replace this line
+    return ppm >= LIMIT
 
 
 def find_alarms(readings):
     alarms = []
-    # step 3: the for loop from station.py goes here
+    for row in readings:
+        if needs_sealing(float(row["co2_ppm"])):
+            alarms.append(row["module"])
     return alarms

@@ -8,12 +8,12 @@ alarms = []
 with open("readings.csv") as file:
     for row in csv.DictReader(file):
         print(row)
-        # TODO: keep only the dangerous readings
-        alarms.append(row["module"])
+        if float(row["co2_ppm"]) >= LIMIT:
+            alarms.append(row["module"])
 
-print("Alarms:", alarm)
+print("Alarms:", alarms)
 
 # save the alarms to a file. Nothing else uses this file, so you don't need to plug it in anywhere
 # normally, json is how programs share data: e.g. a website could read status.json and show the alarms
 with open("status.json", "w") as file:
-    json.dump(alarms, fil)
+    json.dump(alarms, file)
